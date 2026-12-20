@@ -1,0 +1,72 @@
+/* Print / "Save as PDF": only the title and document content. */
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .no-print,
+  .toast-region,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  .editor-shell,
+  .canvas {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  .page {
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .print-title {
+    display: block;
+    margin: 0 0 18pt;
+    padding-bottom: 10pt;
+    border-bottom: 1px solid #ddd;
+    font-size: 24pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #111;
+  }
+
+  .doc-content {
+    min-height: 0;
+    font-size: 11.5pt;
+    color: #111;
+  }
+
+  .doc-content h1,
+  .doc-content h2,
+  .doc-content h3 {
+    break-after: avoid;
+  }
+
+  .doc-content blockquote,
+  .doc-content pre,
+  .doc-content li {
+    break-inside: avoid;
+  }
+
+  .doc-content blockquote {
+    background: none;
+  }
+
+  .doc-content p.is-editor-empty:first-child::before {
+    content: none;
+  }
+}

@@ -1,0 +1,17 @@
+# Render Blueprint — Ajaia Docs runs as ONE web service:
+# Express serves the JSON API under /api and the built React SPA for everything else.
+services:
+  - type: web
+    name: ajaia-docs
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: ./data/app.db
+      - key: NODE_VERSION
+        value: "22"
