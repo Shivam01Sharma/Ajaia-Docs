@@ -55,7 +55,7 @@ On first boot the database is seeded with these three users and one document, **
 
 ## Prerequisites
 
-- **Node.js 22 or newer** (pinned in `.nvmrc` and `engines`; `better-sqlite3` 13, Vitest 5 and concurrently 10 all require Node ≥ 22)
+- **Node.js 22 or newer** (pinned in `.nvmrc` and `engines`; Vitest 5 and concurrently 10 require Node ≥ 22)
 - npm 10+ (bundled with Node 22)
 
 ---
