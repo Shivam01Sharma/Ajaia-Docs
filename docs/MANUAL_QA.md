@@ -25,6 +25,9 @@ Use **two browsers / one normal + one incognito window** so two users can be sig
 - [ ] **New document** opens the editor with title "Untitled document".
 - [ ] Search filters the list live. The ✕ button clears it. A query with no results shows "No matching documents".
 - [ ] Owned and Shared lists are separate. Shared cards show the owner and role badge.
+- [ ] Greeting matches the time of day ("Good morning, Alice").
+- [ ] Grid / List toggle switches the layout.
+- [ ] Avatar menu shows name + email and **Sign out** works.
 
 ## 3. Editor: formatting toolbar
 Type a line of text, then check each button (active state highlights when the cursor is inside formatted text):
@@ -50,6 +53,7 @@ Type a line of text, then check each button (active state highlights when the cu
 ## 6. Sharing (as Alice, the owner)
 - [ ] **Share** opens the modal. The user picker lists Bob and Carol, but not Alice.
 - [ ] Share with **Bob as Viewer**. He appears in the access list with a "Viewer" role.
+- [ ] The dialog shows **General access: Restricted**. **Copy link** copies the document URL and shows a toast.
 - [ ] Sharing with yourself or an unknown email shows a clear error.
 - [ ] Change Bob's role to **Editor** in the dropdown. The change shows instantly and survives reopening the modal.
 - [ ] **Remove access** removes Bob from the list.

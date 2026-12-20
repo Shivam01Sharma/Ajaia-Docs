@@ -6,7 +6,7 @@
 |---|---|
 | **Claude Code** (Claude Opus model, in the terminal) | Primary pair-programmer: wrote code, ran commands and tests, drafted docs |
 
-I started with a planning session with Claude to turn the brief into a spec, [`docs/PLAN.md`](docs/PLAN.md), which defines the stack, data model, API, UX and scope cuts. I reviewed and adjusted it before any code was written, and decided the scope cuts. I then ran the build **phase by phase** with detailed prompts (also drafted with Claude and reviewed by me): server → tests → client → production/deploy → docs. Each phase ended with me reviewing the diff and running the checks before moving on. I kept a running log of every issue found and fixed; the table below comes from it.
+I started with a planning session with Claude to turn the brief into a spec, [`docs/PLAN.md`](docs/PLAN.md), which defines the stack, data model, API, UX and scope cuts. I reviewed and adjusted it before any code was written, and decided the scope cuts. I then ran the build **phase by phase** with detailed prompts (also drafted with Claude and reviewed by me): server → tests → client → production/deploy → docs → version history (stretch) → UI redesign. Each phase ended with me reviewing the diff and running the checks before moving on. I kept a running log of every issue found and fixed; the table below comes from it.
 
 ## Where AI materially sped things up
 
@@ -28,6 +28,11 @@ I started with a planning session with Claude to turn the brief into a spec, [`d
 | StarterKit plus a separate Underline extension | StarterKit v3 **already bundles** Underline, so it was registered twice | Disabled it in StarterKit and kept the standalone extension |
 | Editor shipped in the main bundle | Main bundle was 654 kB | Lazy-loaded the editor route, bringing it to **224 kB** |
 | `npm start` as `NODE_ENV=production node …` | Doesn't work in Windows shells | Used `cross-env` |
+| Version restore flushed pending autosave, but `flush()` returned immediately while a save was **in flight** | That in-flight PATCH could land **after** the restore and silently overwrite it | `flush()` now awaits the running save (and anything queued behind it); restore is refused if anything is still unsaved |
+| Seeded version history dated "now" | Alice's first real edit would merge into the seed version instead of creating a new one, confusing the demo | Dated the newest seeded version 2 h in the past |
+| UI redesign: amber-on-amber view-only banner | Poor contrast | Switched to the info palette |
+| UI redesign: global `:focus-visible { border-radius }` | Silently squared round buttons on keyboard focus | Removed it |
+| UI redesign: Share / Export collapse to icons on phones | No accessible name for screen readers | Added `aria-label`s |
 
 ## How I verified
 

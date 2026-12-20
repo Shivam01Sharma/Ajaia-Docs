@@ -66,11 +66,11 @@ Open the live URL (or `npm run build && npm start` → http://localhost:4000). U
 ## What is working
 
 - Mocked login with seeded users, persistent cookie session, sign out
-- Dashboard with *Owned by me* / *Shared with me*, title search, role and owner badges, empty states, skeletons
+- Dashboard with *Owned by me* / *Shared with me* tabs, title search, grid / list toggle, page-preview cards, role and owner badges, user menu, empty states, skeletons
 - Rich-text editor: headings, bold / italic / underline / strike, lists, quote, horizontal line, alignment, clear formatting, undo / redo, shortcuts
 - Inline rename (1–200 chars), debounced autosave with Saving / Saved / Failed + Retry
 - Import `.txt`, `.md`, `.docx` (max 5 MB) with clear rejection messages
-- Sharing as viewer or editor, role change, revoke. Owner-only share and delete.
+- Sharing as viewer or editor, role change, revoke, copy link, "General access: Restricted" indicator. Owner-only share and delete.
 - Server-enforced access control through one `getRole` function. 404 for no access, 403 for insufficient role.
 - Server-side HTML sanitization on every write
 - Export to Markdown and PDF (print)

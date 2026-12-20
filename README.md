@@ -14,14 +14,14 @@
 | **Rich-text editing** | Tiptap editor with Paragraph / H1 / H2 / H3, **bold**, *italic*, underline, strikethrough, bulleted & numbered lists, blockquote, horizontal line, left / center / right alignment, clear formatting, undo / redo. Active states on toolbar buttons and keyboard shortcuts (Ctrl+B / I / U, Ctrl+Z / Y). |
 | **Autosave** | Debounced 800 ms autosave with a live status: *Saving…* → *All changes saved* → *Save failed — Retry*. Warns before closing a tab with unsaved changes. |
 | **Rename** | Click the title to edit inline; saves on Enter / blur. Titles are trimmed and must be 1–200 characters. |
-| **Dashboard** | Separate **Owned by me** and **Shared with me** lists, live search, role + owner badges on shared docs, loading skeletons, empty states. |
+| **Dashboard** | Time-of-day greeting, **Owned by me** / **Shared with me** tabs with counts, title search in the top bar, **grid / list view** toggle, cards with a page-preview thumbnail, owner avatar and role pill, user menu (name, email, sign out), loading skeletons, empty states. |
 | **File import** | Upload `.txt`, `.md` or `.docx` (max 5 MB) to create a new document named after the file. |
-| **Sharing** | Owners share by email or user picker as *Viewer* or *Editor*, change roles, or revoke access. |
+| **Sharing** | Owners share by email or user picker as *Viewer* or *Editor*, change roles, or revoke access. The share dialog shows a *General access: Restricted* row (only listed people can open the doc) and a **Copy link** button. |
 | **Access control** | Viewers get a read-only editor with a **View only** banner. Users without access get *Document not found* (404), so a document's existence is never leaked. |
 | **Export** | Markdown download (`.md`, via turndown) and PDF (browser print dialog with a dedicated print stylesheet). |
 | **Version history** | Header **History** button opens a slide-in timeline grouped by day (*Today*, *Yesterday*, date) with author avatars, reason labels (*Edited / Restored / Imported / Created*) and a *Current version* tag. Click any version for a read-only preview; owners and editors can **Restore** it after a confirmation. Rapid autosaves by one person within 2 minutes are grouped into one version; the latest 50 are kept. The seeded Welcome doc ships with real history by Alice and Bob. |
 | **Delete** | Owner-only, with a confirmation dialog. Shares are removed with the document. |
-| **Polish** | Toasts, 404 page, responsive layout (375 px → desktop), keyboard-accessible modals (Esc closes), visible focus rings. |
+| **Polish** | Consistent design system (tokens for colour, type, spacing, radius, shadow), Inter UI + Source Serif 4 document text, toasts, 404 page, responsive layout (375 px → desktop), keyboard-accessible modals (Esc closes), visible focus rings. |
 
 ---
 
@@ -151,7 +151,10 @@ ajaia-docs/
 │   │   ├── routes/         # auth, users, documents, shares, versions
 │   │   └── services/       # access (getRole), documents, versions (snapshot policy), importer, sanitize
 │   └── tests/              # auth, documents, sharing, import, versions (+ helpers)
-└── docs/screenshots/       # screenshot checklist
+└── docs/
+    ├── PLAN.md             # build spec written before coding
+    ├── MANUAL_QA.md        # browser click-through checklist
+    └── screenshots/        # screenshot checklist + images
 ```
 
 ### API at a glance
